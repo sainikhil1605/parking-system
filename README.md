@@ -70,10 +70,7 @@ The API uses the connection string in [appsettings.json](/Users/sainikhilreddyva
 The frontend runs on `http://localhost:5173` and talks to the API at `http://localhost:5124`.
 Swagger UI is available at `http://localhost:5124/swagger`.
 
-## Notes
 
-- The database is created and updated automatically on startup with EF Core migrations.
-- The JWT secret in `appsettings.json` must be replaced before deployment.
 
 ## Main Endpoints
 
@@ -105,10 +102,3 @@ Swagger UI is available at `http://localhost:5124/swagger`.
 - `GET /api/admin/time-slots`
 - `POST /api/admin/time-slots`
 
-## Next Recommended Work
-
-- Add EF Core migrations and versioned database changes
-- Add refresh tokens and password reset
-- Introduce proper payment gateway integration
-- Add tests for booking conflicts and authorization rules
-- Add Serilog, Redis, and background notifications
