@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{6985CB00-48A3-4E9C-9187-33EBB06DB361}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartParking.Api", "src\SmartParking.Api\SmartParking.Api.csproj", "{7A576D7B-1815-4199-AB09-D0E91184EA86}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartParking.Application", "src\SmartParking.Application\SmartParking.Application.csproj", "{A4E234AA-3DB9-469C-8C8C-AF2A48D60297}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartParking.Domain", "src\SmartParking.Domain\SmartParking.Domain.csproj", "{55337516-9CB6-4021-896E-B8985C6BDD0D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartParking.Infrastructure", "src\SmartParking.Infrastructure\SmartParking.Infrastructure.csproj", "{2B50E9EE-7F08-48A8-A3BD-4D037991EF68}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{3EAFFD2A-7A8C-4EA6-B207-33365B2009B6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartParking.Tests", "tests\SmartParking.Tests\SmartParking.Tests.csproj", "{3A947308-4163-42D3-AC8E-D9E3BE7A071D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7A576D7B-1815-4199-AB09-D0E91184EA86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7A576D7B-1815-4199-AB09-D0E91184EA86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7A576D7B-1815-4199-AB09-D0E91184EA86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7A576D7B-1815-4199-AB09-D0E91184EA86}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A4E234AA-3DB9-469C-8C8C-AF2A48D60297}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A4E234AA-3DB9-469C-8C8C-AF2A48D60297}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A4E234AA-3DB9-469C-8C8C-AF2A48D60297}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A4E234AA-3DB9-469C-8C8C-AF2A48D60297}.Release|Any CPU.Build.0 = Release|Any CPU
+		{55337516-9CB6-4021-896E-B8985C6BDD0D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{55337516-9CB6-4021-896E-B8985C6BDD0D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{55337516-9CB6-4021-896E-B8985C6BDD0D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{55337516-9CB6-4021-896E-B8985C6BDD0D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B50E9EE-7F08-48A8-A3BD-4D037991EF68}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B50E9EE-7F08-48A8-A3BD-4D037991EF68}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B50E9EE-7F08-48A8-A3BD-4D037991EF68}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B50E9EE-7F08-48A8-A3BD-4D037991EF68}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3A947308-4163-42D3-AC8E-D9E3BE7A071D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A947308-4163-42D3-AC8E-D9E3BE7A071D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A947308-4163-42D3-AC8E-D9E3BE7A071D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A947308-4163-42D3-AC8E-D9E3BE7A071D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{7A576D7B-1815-4199-AB09-D0E91184EA86} = {6985CB00-48A3-4E9C-9187-33EBB06DB361}
+		{A4E234AA-3DB9-469C-8C8C-AF2A48D60297} = {6985CB00-48A3-4E9C-9187-33EBB06DB361}
+		{55337516-9CB6-4021-896E-B8985C6BDD0D} = {6985CB00-48A3-4E9C-9187-33EBB06DB361}
+		{2B50E9EE-7F08-48A8-A3BD-4D037991EF68} = {6985CB00-48A3-4E9C-9187-33EBB06DB361}
+		{3A947308-4163-42D3-AC8E-D9E3BE7A071D} = {3EAFFD2A-7A8C-4EA6-B207-33365B2009B6}
+	EndGlobalSection
+EndGlobal

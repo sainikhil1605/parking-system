@@ -1,0 +1,8 @@
+using SmartParking.Domain.Entities;
+
+namespace SmartParking.Application.Common.Interfaces;
+
+public interface IPaymentRepository
+{
+    Task AddAsync(Payment payment, CancellationToken cancellationToken = default);
+}

@@ -1,0 +1,53 @@
+# Project-specific ignored content
+docs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.swp
+*.swo
+
+# .NET build output
+bin/
+obj/
+out/
+TestResults/
+artifacts/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+
+# Entity Framework / tooling
+*.dbmdl
+*.jfm
+
+# Logs
+*.log
+logs/
+
+# Environment overrides
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# Local frontend config
+*.local

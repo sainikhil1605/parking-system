@@ -1,0 +1,373 @@
+@SmartParking_Api_HostAddress = http://localhost:5124
+
+### ------------------------------------------------------------
+### Smart Parking API manual test collection
+### Order:
+### 1. Start SQL Server: docker compose up -d
+### 2. Start API: dotnet run --project src/SmartParking.Api
+### 3. Run requests top to bottom
+### ------------------------------------------------------------
+
+@admin_email = admin@smartparking.local
+@admin_password = Admin@123
+
+@customer_email = customer1@test.com
+@customer_password = Password@123
+
+@admin_token = paste-admin-token-here-if-auto-capture-does-not-work
+@customer_token = paste-customer-token-here-if-auto-capture-does-not-work
+
+### ------------------------------------------------------------
+### Auth
+### ------------------------------------------------------------
+
+### Login seeded admin
+# @name login_admin
+POST {{SmartParking_Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{admin_email}}",
+  "password": "{{admin_password}}"
+}
+
+
+### Register customer
+# @name register_customer
+POST {{SmartParking_Api_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Customer One",
+  "email": "{{customer_email}}",
+  "phoneNumber": "9000000001",
+  "password": "{{customer_password}}",
+  "roleName": "Customer"
+}
+
+> {%
+client.global.set("customer_token", response.body.token);
+%}
+
+### Login customer
+# @name login_customer
+POST {{SmartParking_Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{customer_email}}",
+  "password": "{{customer_password}}"
+}
+
+> {%
+client.global.set("customer_token", response.body.token);
+%}
+
+### ------------------------------------------------------------
+### Public location + availability endpoints
+### ------------------------------------------------------------
+
+### Get all locations
+GET {{SmartParking_Api_HostAddress}}/api/locations
+Accept: application/json
+
+### Get location by id
+GET {{SmartParking_Api_HostAddress}}/api/locations/1
+Accept: application/json
+
+### Get available slots for seeded location and time slot
+GET {{SmartParking_Api_HostAddress}}/api/slots/availability?locationId=1&bookingDate=2026-04-20&timeSlotId=1&vehicleType=Car
+Accept: application/json
+
+### ------------------------------------------------------------
+### Admin endpoints
+### ------------------------------------------------------------
+
+### Get roles
+GET {{SmartParking_Api_HostAddress}}/api/admin/roles
+Accept: application/json
+Authorization: Bearer {{admin_token}}
+
+### Create a new role
+POST {{SmartParking_Api_HostAddress}}/api/admin/roles
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "roleName": "Auditor",
+  "description": "Read only role for reports"
+}
+
+### Update role 1
+PUT {{SmartParking_Api_HostAddress}}/api/admin/roles/1
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "roleName": "Admin",
+  "description": "Full system administrator"
+}
+
+### Get users
+GET {{SmartParking_Api_HostAddress}}/api/admin/users
+Accept: application/json
+Authorization: Bearer {{admin_token}}
+
+### Get user by id
+GET {{SmartParking_Api_HostAddress}}/api/admin/users/1
+Accept: application/json
+Authorization: Bearer {{admin_token}}
+
+### Update user 1
+PUT {{SmartParking_Api_HostAddress}}/api/admin/users/1
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "fullName": "System Admin",
+  "phoneNumber": "9999999999",
+  "roleId": 1,
+  "isActive": true
+}
+
+### Get time slots
+GET {{SmartParking_Api_HostAddress}}/api/admin/time-slots
+Accept: application/json
+Authorization: Bearer {{admin_token}}
+
+### Create a time slot
+POST {{SmartParking_Api_HostAddress}}/api/admin/time-slots
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "name": "Night",
+  "startTime": "21:00:00",
+  "endTime": "23:30:00"
+}
+
+### ------------------------------------------------------------
+### Location management
+### ------------------------------------------------------------
+
+### Create a location as admin
+POST {{SmartParking_Api_HostAddress}}/api/locations
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "name": "Airport Parking",
+  "address": "500 Airport Road",
+  "city": "Dallas"
+}
+
+### Update location 1
+PUT {{SmartParking_Api_HostAddress}}/api/locations/1
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "name": "Downtown Central Parking",
+  "address": "123 Main Street Updated",
+  "city": "Chicago",
+  "isActive": true
+}
+
+### Deactivate location 2
+DELETE {{SmartParking_Api_HostAddress}}/api/locations/2
+Authorization: Bearer {{admin_token}}
+
+### ------------------------------------------------------------
+### Slot management
+### ------------------------------------------------------------
+
+### Get all slots
+GET {{SmartParking_Api_HostAddress}}/api/slots
+Accept: application/json
+Authorization: Bearer {{admin_token}}
+
+### Get slots for one location
+GET {{SmartParking_Api_HostAddress}}/api/slots?locationId=1
+Accept: application/json
+Authorization: Bearer {{admin_token}}
+
+### Get slot by id
+GET {{SmartParking_Api_HostAddress}}/api/slots/1
+Accept: application/json
+Authorization: Bearer {{admin_token}}
+
+### Create a slot
+POST {{SmartParking_Api_HostAddress}}/api/slots
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "locationId": 1,
+  "slotNumber": "C-301",
+  "vehicleType": "Car"
+}
+
+### Update slot 1
+PUT {{SmartParking_Api_HostAddress}}/api/slots/1
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "slotNumber": "A-101",
+  "vehicleType": "Car",
+  "status": "Available",
+  "isActive": true
+}
+
+### Deactivate slot 2
+DELETE {{SmartParking_Api_HostAddress}}/api/slots/2
+Authorization: Bearer {{admin_token}}
+
+### ------------------------------------------------------------
+### Booking flow as customer
+### ------------------------------------------------------------
+
+### Create booking
+# Use slotId from /api/slots/availability if needed
+POST {{SmartParking_Api_HostAddress}}/api/bookings
+Content-Type: application/json
+Authorization: Bearer {{customer_token}}
+
+{
+  "slotId": 1,
+  "timeSlotId": 1,
+  "bookingDate": "2026-04-20",
+  "vehicleType": "Car"
+}
+
+### Get my bookings
+GET {{SmartParking_Api_HostAddress}}/api/bookings/me
+Accept: application/json
+Authorization: Bearer {{customer_token}}
+
+### Get my booking by id
+GET {{SmartParking_Api_HostAddress}}/api/bookings/me/1
+Accept: application/json
+Authorization: Bearer {{customer_token}}
+
+### Cancel booking 1
+POST {{SmartParking_Api_HostAddress}}/api/bookings/1/cancel
+Authorization: Bearer {{customer_token}}
+
+### ------------------------------------------------------------
+### Payment flow
+### ------------------------------------------------------------
+
+### Record payment for booking 1
+POST {{SmartParking_Api_HostAddress}}/api/payments
+Content-Type: application/json
+Authorization: Bearer {{customer_token}}
+
+{
+  "bookingId": 1,
+  "amount": 20.00,
+  "transactionReference": "TXN-1001",
+  "provider": "Manual"
+}
+
+### ------------------------------------------------------------
+### Entry / Exit flow as admin
+### ------------------------------------------------------------
+
+### Check in booking 1
+POST {{SmartParking_Api_HostAddress}}/api/entryexit/check-in
+Content-Type: application/json
+Authorization: Bearer {{operator_token}}
+Authorization: Bearer {{admin_token}}
+
+{
+  "bookingId": 1
+}
+
+### Check out booking 1
+POST {{SmartParking_Api_HostAddress}}/api/entryexit/check-out
+Content-Type: application/json
+Authorization: Bearer {{operator_token}}
+Authorization: Bearer {{admin_token}}
+
+{
+  "bookingId": 1
+}
+
+### ------------------------------------------------------------
+### Profile self-service
+### ------------------------------------------------------------
+
+### Get my profile
+GET {{SmartParking_Api_HostAddress}}/api/profile/me
+Accept: application/json
+Authorization: Bearer {{customer_token}}
+
+### Update my profile
+PUT {{SmartParking_Api_HostAddress}}/api/profile/me
+Content-Type: application/json
+Authorization: Bearer {{customer_token}}
+
+{
+  "fullName": "Customer One Updated",
+  "phoneNumber": "9888888888"
+}
+
+### Change my password
+POST {{SmartParking_Api_HostAddress}}/api/profile/change-password
+Content-Type: application/json
+Authorization: Bearer {{customer_token}}
+
+{
+  "currentPassword": "{{customer_password}}",
+  "newPassword": "Password@456"
+}
+
+### ------------------------------------------------------------
+### Booking administration
+### ------------------------------------------------------------
+
+### Get all bookings
+GET {{SmartParking_Api_HostAddress}}/api/bookings
+Accept: application/json
+Authorization: Bearer {{admin_token}}
+
+### Get booking by id
+GET {{SmartParking_Api_HostAddress}}/api/bookings/1
+Accept: application/json
+Authorization: Bearer {{admin_token}}
+
+### Admin cancel booking 1
+POST {{SmartParking_Api_HostAddress}}/api/bookings/1/admin-cancel
+Authorization: Bearer {{admin_token}}
+
+### ------------------------------------------------------------
+### Time slot full management
+### ------------------------------------------------------------
+
+### Get time slot by id
+GET {{SmartParking_Api_HostAddress}}/api/admin/time-slots/1
+Accept: application/json
+Authorization: Bearer {{admin_token}}
+
+### Update time slot 1
+PUT {{SmartParking_Api_HostAddress}}/api/admin/time-slots/1
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "name": "Morning",
+  "startTime": "08:00:00",
+  "endTime": "12:30:00"
+}
+
+### Delete time slot 4
+DELETE {{SmartParking_Api_HostAddress}}/api/admin/time-slots/4
+Authorization: Bearer {{admin_token}}
+
+### ------------------------------------------------------------
+### Health
+### ------------------------------------------------------------
+
+GET {{SmartParking_Api_HostAddress}}/healthz
+Accept: application/json
